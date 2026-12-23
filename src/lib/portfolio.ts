@@ -5,15 +5,15 @@
   email: "nuttanon.u@proton.me",
   github: "https://github.com/je296",
   introduction:
-    "I’m a software engineer who builds applications for high-volume banking workflows. My experience spans a software house and one of Thailand’s leading banks.",
+    "I build and support lending systems at one of Thailand’s leading banks, working mainly with Node.js, GraphQL, and PostgreSQL. I enjoy finding out why something is slow and fixing it.",
   stack: [
+    "Node.js",
+    "TypeScript",
+    "PostgreSQL",
+    "GraphQL",
     "Angular",
     "Next.js",
-    "Zoral Platform",
-    "Node.js (Express)",
     "Java Spring Boot",
-    "GraphQL",
-    "PostgreSQL",
     "MySQL",
     "Prisma",
     "Convex",
@@ -28,36 +28,50 @@
 
 export const projects = [
   {
-    slug: "nleads",
-    name: "Nextgen Lendings",
+    slug: "lending-platform",
+    name: "Lending Platform",
     category: "Web Application",
-    year: "2024",
+    year: "2024 – Present",
     type: "Bank Teller System",
     theme: "daylight",
     tagline: "Modernizing lending workflows for bank tellers.",
     description:
-      "Nextgen Lendings replaces a legacy application used by bank tellers. It is built on Zoral Platform, a low-code platform with a React and MUI frontend and a Node.js (Express) and GraphQL backend.",
+      "A web application that replaces a legacy lending system used by bank tellers. I have worked on it as a full-stack engineer and have supported it in production since go-live.",
     responsibility:
-      "I developed frontend pages, backend APIs, internal reports, and Azure Data Factory batch jobs. I optimized a migration feature working with approximately 10 million database records, reducing a slow query from minutes to under a millisecond by adding a database index and refining the GraphQL query. I also cut the runtime of a loan application task report from more than five minutes to under three seconds by using DBeaver to analyze the query bottleneck and adding a targeted database index.",
+      "I develop frontend pages, backend APIs, internal reports, and scheduled batch jobs, and I investigate and fix production issues.\n\nI cut a loan application report from more than five minutes to under three seconds by analyzing the query bottleneck and adding a targeted database index. I also reduced a slow query in a migration feature covering approximately 10 million records from minutes to under a millisecond by adding an index and refining the GraphQL query.",
     challenge:
-      "Zoral Platform has limited documentation, which made syntax errors and platform issues difficult to diagnose. Some problems required support from the platform team, slowing development.",
+      "The system is built on a low-code platform, so the cause of a problem was not always visible in our own code.",
     approach:
-      "I drew on my Angular, Next.js, and Node.js experience to understand the platform’s React and Node.js foundations. That helped me troubleshoot issues and deliver features more efficiently.",
-    stack: ["Zoral Platform", "Node.js (Express)", "MUI", "GraphQL", "PostgreSQL"],
+      "I drew on my Angular, Next.js, and Node.js experience to understand what the platform was doing underneath. That helped me troubleshoot issues and deliver features more efficiently.",
+    stack: ["Node.js", "GraphQL", "PostgreSQL", "MUI"],
+  },
+  {
+    slug: "salarycal",
+    name: "Salary Cal",
+    category: "Web Application",
+    year: "2026",
+    type: "Payroll Back-Office System",
+    theme: "daylight",
+    tagline: "An internal salary calculation tool for a family business.",
+    description:
+      "Salary Cal helps my family’s window film business calculate employee pay. Built with Next.js and Convex, it uses Better Auth for sign-in and role-based access. Convex’s reactive queries keep the interface up to date as data changes.",
+    responsibility:
+      "I handled the project end to end: gathering requirements, designing the architecture, building salary calculations and admin pages, configuring access control, exporting monthly data to XLSX, integrating Convex, and deploying the application.",
+    challenge:
+      "Convex was new to me, and I was the sole engineer responsible for requirements, design, implementation, and deployment.",
+    approach:
+      "I built the calculation workflow first, then added configurable formulas, administration features, authentication, and access controls for approved users. I used documentation and AI-assisted research to learn the new stack as I worked. I also prototyped a step for closing each month, but left it out after my user, an accountant, told me it added work she did not need.",
+    stack: ["Next.js", "shadcn/ui", "Tailwind CSS", "Convex", "Vercel"],
     architecture: {
-      summary: "ZBO and ZDE share GraphQL data access on Microsoft Azure, with Redis caching and scheduled Python batch jobs.",
-      actor: "Bank tellers",
-      environment: "Microsoft Azure",
-      application: { name: "ZBO", description: "Zoral Back Office · User-facing web application" },
-      service: { name: "ZDE", description: "Zoral Decision Engine · Interface endpoint" },
-      dataAccess: { name: "ADW", description: "Shared GraphQL data access through Hasura" },
-      database: { name: "PostgreSQL", description: "Application database shared by online and batch workflows" },
-      cache: { name: "Redis", description: "Caching layer for the application" },
-      batch: {
-        orchestrator: { name: "Azure Data Factory", description: "Orchestrates batch workflows" },
-        worker: { name: "Python batch jobs", description: "Batch logic maintained in a dedicated repository" },
-        databaseConnection: "PostgreSQL access via Psycopg",
-      },
+      kind: "reactive" as const,
+      summary: "A Next.js application on Vercel connected to Convex functions and its reactive database.",
+      actor: "Approved business users",
+      environment: "Vercel",
+      application: { name: "Next.js", description: "Salary calculations and administration interface" },
+      backendEnvironment: "Convex",
+      service: { name: "Convex functions", description: "Queries, mutations, and salary calculation logic" },
+      database: { name: "Convex database", description: "Employee records, salary data, and configurable formulas" },
+      accessControl: { name: "Access control", description: "Approved users and role-based permissions" },
     },
   },
   {
@@ -77,17 +91,6 @@ export const projects = [
     approach:
       "I worked closely with senior engineers, learned the system through assigned tasks, and used feedback from reviews and testing to improve my implementation.",
     stack: ["Angular 14", "Tailwind CSS", "Java Spring Boot", "MySQL"],
-    architecture: {
-      summary: "An Angular application backed by Java Spring Boot, MySQL, and Redis on AWS.",
-      actor: "Internal audit teams",
-      environment: "Amazon Web Services",
-      application: { name: "Angular", description: "Audit workflow screens and user interface" },
-      service: { name: "Java Spring Boot", description: "Backend APIs and business logic" },
-      dataAccess: { name: "Data access", description: "Backend persistence layer" },
-      database: { name: "MySQL", description: "Audit records and application data" },
-      cache: { name: "Redis", description: "Caching layer for the application" },
-      flow: { applicationToService: "API", serviceToData: "Data access", serverOnlyDataAccess: true },
-    },
   },
   {
     slug: "rfs",
@@ -99,11 +102,11 @@ export const projects = [
     description:
       "The Referral System (RFS) is a demo project designed to help hospitals exchange referral information and patient histories. It explores a digital alternative to referral letters and manual handoffs. The prototype uses Next.js, Chakra UI, Prisma, Neon (PostgreSQL), and WorkOS authentication with role-based permissions.",
     responsibility:
-      "I built parts of the full-stack prototype, including referral pages and APIs, the SQL database schema, and role-based authorization for referral workflows.",
+      "I helped design the user interface and built frontend pages and components as part of a team. Teammates handled the database and backend.",
     challenge:
       "This was my first React application built with Next.js. As a pitching prototype, it also had to demonstrate the referral flow clearly within a limited timeframe.",
     approach:
-      "I applied concepts from my Angular work to React and learned Next.js’s server-side patterns as I built the prototype. This helped me move quickly while adapting to a new stack.",
+      "I applied component concepts from my Angular work to React and learned Next.js as I built the interface. This helped me move quickly while adapting to a new stack.",
     stack: ["Next.js", "Chakra UI", "Prisma (SQL ORM)", "Neon (PostgreSQL)", "WorkOS"],
     architecture: {
       summary: "A Next.js application on Vercel using Server Actions, Prisma, Neon PostgreSQL, and WorkOS authentication.",
@@ -116,35 +119,6 @@ export const projects = [
       externalDatabase: true,
       flow: { applicationToService: "Calls", serviceToData: "Prisma calls", serverOnlyDataAccess: true },
       authentication: { name: "WorkOS", description: "User authentication" },
-    },
-  },
-  {
-    slug: "salarycal",
-    name: "Salary Cal",
-    category: "Web Application",
-    year: "2026",
-    type: "Payroll Back-Office System",
-    theme: "daylight",
-    tagline: "An internal salary calculation tool for a family business.",
-    description:
-      "Salary Cal helps my family’s window film business calculate employee pay. Built with Next.js and Convex, it uses Better Auth for sign-in and role-based access. Convex’s reactive queries keep the interface up to date as data changes.",
-    responsibility:
-      "I handled the project end to end: gathering requirements, designing the architecture, building salary calculations and admin pages, configuring access control, exporting monthly data to XLSX, integrating Convex, and deploying the application.",
-    challenge:
-      "Convex was new to me, and I was the sole engineer responsible for requirements, design, implementation, and deployment.",
-    approach:
-      "I built the calculation workflow first, then added configurable formulas, administration features, authentication, and access controls for approved users. I used documentation and AI-assisted research to learn the new stack as I worked.",
-    stack: ["Next.js", "shadcn/ui", "Tailwind CSS", "Convex", "Vercel"],
-    architecture: {
-      kind: "reactive" as const,
-      summary: "A Next.js application on Vercel connected to Convex functions and its reactive database.",
-      actor: "Approved business users",
-      environment: "Vercel",
-      application: { name: "Next.js", description: "Salary calculations and administration interface" },
-      backendEnvironment: "Convex",
-      service: { name: "Convex functions", description: "Queries, mutations, and salary calculation logic" },
-      database: { name: "Convex database", description: "Employee records, salary data, and configurable formulas" },
-      accessControl: { name: "Access control", description: "Approved users and role-based permissions" },
     },
   },
 ];

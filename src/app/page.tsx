@@ -84,7 +84,7 @@ export default function Home() {
             </div>
             <div className="w-full max-w-[85ch]">
               <p className="text-base leading-[1.9] text-muted-foreground sm:text-[17px]">
-                I enjoy learning new tools and applying them to practical problems. Working on banking and internal business systems has taught me to adapt to unfamiliar stacks, collaborate with teammates, and keep improving through feedback. I use AI tools to speed up research and experimentation while staying responsible for the work I deliver.
+                I enjoy learning new tools and applying them to practical problems. Working on banking and internal business systems has taught me to adapt to unfamiliar stacks, collaborate with teammates, and keep improving through feedback. In 2026, I completed the AZ-204 course on developing solutions for Microsoft Azure. I use AI tools to speed up research and experimentation while staying responsible for the work I deliver.
               </p>
               <div className="mt-7 flex flex-wrap gap-x-7 gap-y-4 text-sm text-secondary-foreground">
                 <span className="inline-flex items-center gap-2">

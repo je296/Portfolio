@@ -1,11 +1,11 @@
 import { Braces, Code2, Database, Layers, Network, Palette, Server } from "lucide-react";
 
 function stackIcon(technology: string) {
-  if (/sql|database|convex|redis|mongo/i.test(technology)) return Database;
+  if (/sql|database|convex|redis|mongo|storage/i.test(technology)) return Database;
   if (/graphql|grpc|api/i.test(technology)) return Network;
-  if (/node|express|java|spring|\bgo\b|gin/i.test(technology)) return Server;
+  if (/node|express|java|spring|python|\bgo\b|gin/i.test(technology)) return Server;
   if (/tailwind|css/i.test(technology)) return Palette;
-  if (/shadcn|platform/i.test(technology)) return Layers;
+  if (/shadcn|platform|data factory/i.test(technology)) return Layers;
   if (/angular|next|react|vue/i.test(technology)) return Braces;
   return Code2;
 }

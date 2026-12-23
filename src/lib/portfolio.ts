@@ -14,14 +14,15 @@
     "Angular",
     "Next.js",
     "Java Spring Boot",
+    "Python",
+    "Azure Data Factory",
+    "Azure Blob Storage",
     "MySQL",
-    "Prisma",
     "Convex",
     "MUI",
     "Chakra UI",
     "Tailwind CSS",
     "shadcn/ui",
-    "WorkOS",
     "Vercel",
   ],
 };
@@ -85,7 +86,7 @@ export const projects = [
     description:
       "The Internal Audit System (IAS) helps teams manage audit workflows through role-based access, structured records, and traceable activity logs. Built with Angular, Spring Boot, and MySQL, it replaces manual paperwork and spreadsheet-based processes.",
     responsibility:
-      "I contributed frontend and backend features, including workflow screens, service integrations, role-based behavior, and email notifications for task handoffs. I also resolved issues identified during reviews and testing.",
+      "I built the preliminary audit, fieldwork, and follow-up modules across the Angular frontend and Spring Boot backend, including role-based behavior. I also built the email notification service that runs after a submission in each module, and resolved issues identified during reviews and testing.",
     challenge:
       "This was my first professional software engineering project. I had to learn Angular 14, Spring Boot, and MySQL while applying classroom knowledge to real business workflows.",
     approach:
